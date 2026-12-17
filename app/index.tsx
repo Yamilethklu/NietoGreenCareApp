@@ -1,5 +1,6 @@
 import { useRealtimeTable } from '../src/hooks/useRealtime';
 import { PromptModal } from '../components/PromptModal';
+import { DemoPanel } from '../components/DemoPanel';
 
 import { AdminManagement } from '../components/AdminManagement';
 import { adminRequest } from '../services/admin';
@@ -36,10 +37,12 @@ type Role = 'admin' | 'worker' | null;
 type WeeklySummary = { id?: string; weekStart: string; weekEnd: string; completed: number; cancelled: number; unpaid: number; paid: number; total: number; notes: string };
 
 export default function HomeScreen() {
-  return <AuthenticatedHome />;
+  const [showDemo, setShowDemo] = useState(false);
+  if (showDemo) return <DemoPanel onExit={() => setShowDemo(false)} HouseEditor={HouseModal} PaymentEditor={PaymentModal} />;
+  return <AuthenticatedHome onOpenDemo={() => setShowDemo(true)} />;
 }
 
-function AuthenticatedHome() {
+function AuthenticatedHome({ onOpenDemo }: { onOpenDemo: () => void }) {
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
 
@@ -521,6 +524,7 @@ function AuthenticatedHome() {
       <Text style={styles.sectionTitle}>Selecciona tu acceso</Text>
       <Pressable style={styles.primaryButton} onPress={() => setRole('worker')}><Text style={styles.primaryText}>Panel para trabajador</Text></Pressable>
       <Pressable style={styles.primaryButton} onPress={() => setRole('admin')}><Text style={styles.primaryText}>Panel administrador</Text></Pressable>
+      <Pressable accessibilityRole="button" style={styles.smallButton} onPress={onOpenDemo}><Text style={styles.smallButtonText}>Probar demostración · sin cuenta</Text></Pressable>
       <Text style={styles.notes}>Ambos accesos usan la misma base de datos del sitio.</Text>
     </View></SafeAreaView>
   );
@@ -541,6 +545,7 @@ function AuthenticatedHome() {
       <Field label="Correo" value={authEmail} onChangeText={setAuthEmail} />
       <Field label="Contraseña" value={authPassword} onChangeText={setAuthPassword} secureTextEntry />
       <Pressable style={styles.primaryButton} disabled={authBusy} onPress={() => void signIn()}><Text style={styles.primaryText}>Entrar y sincronizar</Text></Pressable>
+      <Pressable accessibilityRole="button" style={styles.smallButton} onPress={onOpenDemo}><Text style={styles.smallButtonText}>Probar demostración · sin cuenta</Text></Pressable>
       {session && <Pressable style={styles.smallButton} onPress={() => void signOut()}><Text style={styles.smallButtonText}>Cerrar sesión</Text></Pressable>}
       <Pressable style={styles.smallButton} onPress={() => setRole(null)}><Text style={styles.smallButtonText}>Cambiar acceso</Text></Pressable>
       <Text style={styles.cardMeta}>{message}</Text>
