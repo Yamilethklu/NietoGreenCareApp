@@ -9,6 +9,14 @@
       "ios": {
         "simulator": false
       }
+    },
+    "public-ios": {
+      "extends": "production",
+      "environment": "production",
+      "channel": "public-ios",
+      "env": {
+        "NIETO_VARIANT": "public-ios"
+      }
     }
   },
   "submit": {
@@ -19,3 +27,4 @@
     }
   }
 }
+
