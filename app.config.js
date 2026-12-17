@@ -13,7 +13,7 @@ module.exports = ({ config }) => {
     ios: {
       ...config.ios,
       bundleIdentifier: 'com.klunderstudio.nietogreencare',
-      buildNumber: '1',
+      buildNumber: '2',
     },
   };
 };
